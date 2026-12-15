@@ -1,5 +1,7 @@
 # Rift Riders
 
+[Play in a desktop browser](https://rift-riders.fruitfulbug16.chatgpt.site/)
+
 Ride a hoverboard across a sky city, frozen causeways, jungle ruins, lava canyons and the Midnight Spire. This is a desktop WebGL game for one to five players.
 
 ## Play
