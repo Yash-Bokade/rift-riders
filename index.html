@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rift Riders · Skyway Racing</title>
+<meta name="theme-color" content="#141236">
+<meta name="description" content="Take a hoverboard across five worlds. Race solo or bring a crew of up to five riders.">
+<link rel="icon" href="bolt.svg">
+<link rel="preload" href="cover.png" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="vendor/peerjs.min.js"></script>
+<script defer src="./relay.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="crew.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" d="M5 3L21 12L5 21Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="people"><circle cx="9" cy="8" r="4"/><path d="M2 20v-2q0-4 7-4t7 4v2m0-16q6 4 0 8m3 3q3 1 3 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="sound"><path d="M2 9h5l5-5v16l-5-5H2zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol viewBox="0 0 24 24" id="quiet"><path d="M2 9h5l5-5v16l-5-5H2zM16 9l6 6m0-6l-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="settings"><path d="M10 2h4l.8 2.9 2.1.9 2.6-1.4 2.3 3.5L20 10v4l1.8 2.1-2.3 3.5-2.6-1.4-2.1.9L14 22h-4l-.8-2.9-2.1-.9-2.6 1.4-2.3-3.5L4 14v-4L2.2 7.9l2.3-3.5 2.6 1.4 2.1-.9Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="trophy"><path d="M7 3h10v6c0 9-10 9-10 0zM7 5H2q0 7 5 7m10-7h5q0 7-5 7m-5 4v4m-5 1h10"/></symbol>
+<symbol viewBox="0 0 24 24" id="pad"><path d="M7 5h10q4 0 5 12c0 4-4 3-7-1H9c-3 4-7 5-7 1Q3 5 7 5ZM6 11h4M8 9v4m7-1h.1m2.1-2h.1"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path stroke-width="5" d="M8 5v14m8-14v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="flash"><path fill="currentColor" d="M11 2h8l-6 8h7L6 23l4-10H4z"/></symbol>
+</svg>
+<main id="home">
+<div class="sky"></div>
+<header>
+<button id="profile" title="Edit rider name"><img src="bolt.svg" alt=""><span id="nick"></span><small id="level"></small></button>
+<div class="tools">
+<button id="soundBtn" title="Sound" aria-label="Sound"><svg><use href="#sound"/></svg></button>
+<button id="settingsBtn" title="Settings" aria-label="Settings"><svg><use href="#settings"/></svg></button>
+<button id="fullBtn" title="Fullscreen" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+</header>
+<section id="launch">
+<h1 aria-label="Rift Riders">
+<svg viewBox="0 0 500 225" aria-hidden="true" class="logo">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#fafbff"/><stop offset="1" stop-color="#9feafd"/></linearGradient>
+<linearGradient id="flame" x2="0" y2="1"><stop stop-color="#fff87b"/><stop offset=".28" stop-color="#ffcb3a"/><stop offset=".69" stop-color="#ff743a"/><stop offset="1" stop-color="#ff295b"/></linearGradient>
+<g id="word" fill="url(#ice)">
+<path fill-rule="evenodd" d="M0 0h84l13 13v37L79 65l19 32H61L45 67H32v30H0V0ZM32 24v19h30l4-4V27l-3-3Z"/>
+<path d="M107 0h33v97h-33zM151 0h89v25h-57v15h44v23h-44v34h-32zM247 0h97v25h-33v72h-33V25h-31zM352 0h17l-6 25h-17zM376 0h9l-6 25h-9z"/>
+</g>
+<g id="lower" fill="url(#flame)">
+<path fill-rule="evenodd" d="M0 0h72l11 12v35L69 61l16 29H54L40 63H28v27H0ZM28 22v19h24l4-4V25l-4-3Z"/>
+<path d="M90 0h29v90H90z"/>
+<path fill-rule="evenodd" d="M127 0h65l17 17v56l-17 17h-65zM155 23v44h20l6-6V29l-6-6Z"/>
+<path d="M216 0h72v21h-44v14h38v19h-38v15h45v21h-73z"/>
+<path fill-rule="evenodd" d="M296 0h72l11 12v35l-14 14 16 29h-31l-14-27h-12v27h-28zM324 22v19h24l4-4V25l-4-3Z"/>
+<path d="M400 0h67v22h-49l-4 4v5l4 4h36l13 13v28l-14 14h-68V68h50l4-4v-5l-4-4h-36l-13-13V14z"/>
+</g></defs>
+<g transform="translate(63 8) skewX(-14) scale(.92 1)">
+<g transform="translate(25 0) scale(1.08 1)"><use href="#word"/></g>
+<use href="#lower" y="102"/>
+<path fill="#ff3867" d="M0 199h411L0 209z"/>
+<path fill="#39f4ff" d="M-19 67h36v10h-48zM-34 85h51v10h-69z"/>
+</g></svg></h1>
+<div id="actions">
+<button id="solo" class="primary"><svg><use href="#play"/></svg><span>Solo campaign</span></button>
+<button id="multi" class="secondary"><svg><use href="#people"/></svg>Multiplayer</button>
+</div>
+</section>
+<footer><button id="career"><svg><use href="#trophy"/></svg>Career</button><button id="help"><svg><use href="#pad"/></svg>How to play</button></footer>
+</main>
+<section id="race" hidden>
+<canvas id="view"></canvas><canvas id="effects"></canvas>
+<div id="hit"></div>
+<div id="progress"><i></i></div>
+<div class="hud" id="mission"><small></small><b></b><div id="hearts"></div></div>
+<div id="timer"></div>
+<button id="pauseBtn" title="Game menu" aria-label="Game menu"><svg><use href="#pause"/></svg></button>
+<div id="board"></div>
+<div id="counter"></div><div id="reward"></div>
+<div class="hud" id="velocity"><strong>0</strong> km/h<div class="bar"><i></i></div><span>W &nbsp; BOOST</span></div>
+<div id="skill" class="hud"></div>
+<div class="hud" id="points"></div>
+</section>
+<div id="panel" hidden><section role="dialog" aria-modal="true" aria-labelledby="title" id="dialog">
+<div id="upper"><div><small id="brow"></small><h2 id="title"></h2></div><button id="closeBtn" aria-label="Back"><svg><use href="#x"/></svg></button></div>
+<div id="body"></div>
+</section></div>
+<div id="note" role="status"></div>
+<input hidden id="restore" type="file" accept=".json">
+</body></html>

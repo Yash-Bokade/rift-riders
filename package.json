@@ -1,0 +1,1 @@
+{"name":"rift-riders","private":true,"version":"1.0.0","scripts":{"start":"node server.cjs","test":"node --test tests/*.cjs"},"dependencies":{"ws":"8.23.2"}}
